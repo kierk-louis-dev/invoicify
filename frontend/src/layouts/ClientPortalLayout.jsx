@@ -24,6 +24,7 @@ export default function ClientPortalLayout() {
       tagline={t("header.portal")}
       left={<p className="truncate text-sm text-gray-500">{t("header.welcome", { name: (user?.name || "").split(" ")[0] })}</p>}
       loadNotifications={load}
+      notificationsLink="/portal/notifications"
       maxWidth="max-w-5xl"
     />
   );

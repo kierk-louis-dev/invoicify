@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { IconBell } from "./icons.jsx";
 import StatusBadge from "./StatusBadge.jsx";
+import NotificationDetailModal from "./NotificationDetailModal.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { usePreferences } from "../context/PreferencesContext.jsx";
 
@@ -16,6 +17,7 @@ export default function NotificationBell({ load, viewAllTo }) {
   const { user } = useAuth();
   const { t } = usePreferences();
   const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(null);
   const [items, setItems] = useState([]);
   const [state, setState] = useState("loading"); // loading | ready | error
   const [seenId, setSeenId] = useState(() => readSeen(user?.id));
@@ -101,15 +103,24 @@ export default function NotificationBell({ load, viewAllTo }) {
             {state === "ready" && (
               <ul className="divide-y divide-gray-100">
                 {items.map((n) => (
-                  <li key={n.id} className="flex items-start justify-between gap-3 px-4 py-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-ink">{n.subject}</p>
-                      <p className="mt-0.5 truncate text-xs text-gray-500">
-                        {n.client ? `${n.client} · ` : ""}
-                        {n.type} · <span className="num">{n.sentAt}</span>
-                      </p>
-                    </div>
-                    {n.status === "Failed" && <StatusBadge status="Failed" />}
+                  <li key={n.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpen(false);
+                        setSelected(n);
+                      }}
+                      className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-gray-50"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-ink">{n.subject}</p>
+                        <p className="mt-0.5 truncate text-xs text-gray-500">
+                          {n.client ? `${n.client} · ` : ""}
+                          {n.type} · <span className="num">{n.sentAt}</span>
+                        </p>
+                      </div>
+                      {n.status === "Failed" && <StatusBadge status="Failed" />}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -117,6 +128,8 @@ export default function NotificationBell({ load, viewAllTo }) {
           </div>
         </div>
       )}
+
+      <NotificationDetailModal notification={selected} onClose={() => setSelected(null)} />
     </div>
   );
 }

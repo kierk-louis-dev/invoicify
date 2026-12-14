@@ -8,7 +8,7 @@ import EmptyState from "./EmptyState.jsx";
  * flush: edge-to-edge look for use inside <Card flush> (shaded header, roomier cells)
  * maxHeight: optional CSS height (e.g. "26rem"); the body scrolls inside it and the header stays pinned.
  */
-export default function Table({ columns, rows, loading, emptyTitle, emptyBody, rowKey = "id", maxHeight, flush = false }) {
+export default function Table({ columns, rows, loading, emptyTitle, emptyBody, rowKey = "id", maxHeight, flush = false, onRowClick }) {
   return (
     <div
       className={`overflow-x-auto scrollbar-thin ${maxHeight ? "overflow-y-auto" : ""}`}
@@ -42,7 +42,11 @@ export default function Table({ columns, rows, loading, emptyTitle, emptyBody, r
             </tr>
           ) : (
             rows.map((row) => (
-              <tr key={row[rowKey]} className="border-b border-gray-100 last:border-0 hover:bg-gray-50">
+              <tr
+                key={row[rowKey]}
+                onClick={onRowClick ? () => onRowClick(row) : undefined}
+                className={`border-b border-gray-100 last:border-0 hover:bg-gray-50 ${onRowClick ? "cursor-pointer" : ""}`}
+              >
                 {columns.map((col) => (
                   <td key={col.key} className={`${flush ? "px-4 first:pl-5 last:pr-5" : "px-2"} py-3.5 align-middle ${col.className || ""}`}>
                     {col.render ? col.render(row) : row[col.key]}
