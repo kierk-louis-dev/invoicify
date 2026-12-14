@@ -5,6 +5,7 @@ import Table from "../../components/Table.jsx";
 import StatusBadge from "../../components/StatusBadge.jsx";
 import Button from "../../components/Button.jsx";
 import ErrorState from "../../components/ErrorState.jsx";
+import NotificationDetailModal from "../../components/NotificationDetailModal.jsx";
 import { useToast } from "../../components/Toast.jsx";
 import useFetch from "../../hooks/useFetch.js";
 import { notificationsApi } from "../../api/services.js";
@@ -15,6 +16,7 @@ import { parseApiError } from "../../api/http.js";
 export default function Notifications() {
   const { data: items, loading, error, reload } = useFetch(() => notificationsApi.list(), []);
   const [resendingId, setResendingId] = useState(null);
+  const [selected, setSelected] = useState(null);
   const { addToast } = useToast();
 
   async function handleResend(item) {
@@ -46,7 +48,15 @@ export default function Notifications() {
       header: "",
       className: "text-right",
       render: (r) => (
-        <Button size="sm" variant="outline" loading={resendingId === r.id} onClick={() => handleResend(r)}>
+        <Button
+          size="sm"
+          variant="outline"
+          loading={resendingId === r.id}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleResend(r);
+          }}
+        >
           Resend
         </Button>
       ),
@@ -67,11 +77,19 @@ export default function Notifications() {
             columns={columns}
             rows={items || []}
             loading={loading}
+            onRowClick={setSelected}
             emptyTitle="No notification activity yet"
             emptyBody="Reminders, overdue notices, and receipts will be logged here once sent."
           />
         )}
       </Card>
+
+      <NotificationDetailModal
+        notification={selected}
+        onClose={() => setSelected(null)}
+        onResend={handleResend}
+        resending={Boolean(selected && resendingId === selected.id)}
+      />
     </div>
   );
 }
