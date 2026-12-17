@@ -86,7 +86,7 @@ export const translations = {
     "login.password": "Password",
     "login.submit": "Sign In",
     "login.welcome": "Welcome back, {name}.",
-    "login.helper.default": "Enter your email address — we'll detect whether you're signing in as an Owner, Staff member or Client.",
+    "login.helper.default": "Enter your email address we'll detect whether you're signing in as an Owner, Staff member or Client.",
     "login.signingInAs": "Signing in as",
     "login.desc.owner": "you'll see the dashboard, revenue reports, and overall account status.",
     "login.desc.staff": "manage clients, invoices, and payment records.",
