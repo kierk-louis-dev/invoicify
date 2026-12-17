@@ -67,4 +67,29 @@ class ClientOnboardingService
 
         return [$client, $temporaryPassword];
     }
+
+    /** Add another property (with its own plan and invoice schedule) to an existing client. */
+    public function addProperty(Client $client, array $data): InstallmentPlan
+    {
+        return DB::transaction(function () use ($client, $data) {
+            $property = Property::create([
+                'client_id' => $client->id,
+                'name' => $data['property_name'],
+                'type' => $data['property_type'],
+                'total_price' => $data['total_price'],
+            ]);
+
+            $plan = InstallmentPlan::create([
+                'client_id' => $client->id,
+                'property_id' => $property->id,
+                'monthly_amount' => $data['monthly_amount'],
+                'term_months' => $data['term_months'],
+                'first_due_date' => $data['first_due_date'],
+            ]);
+
+            $this->schedule->generate($plan);
+
+            return $plan;
+        });
+    }
 }

@@ -13,14 +13,26 @@ class Client extends Model
 
     protected $fillable = ['name', 'email', 'phone'];
 
+    /** The client's first (original) property. Use properties() for all of them. */
     public function property(): HasOne
     {
-        return $this->hasOne(Property::class);
+        return $this->hasOne(Property::class)->oldestOfMany();
     }
 
+    /** The plan of the first property. Use plans() for all of them. */
     public function plan(): HasOne
     {
-        return $this->hasOne(InstallmentPlan::class);
+        return $this->hasOne(InstallmentPlan::class)->oldestOfMany();
+    }
+
+    public function properties(): HasMany
+    {
+        return $this->hasMany(Property::class)->orderBy('id');
+    }
+
+    public function plans(): HasMany
+    {
+        return $this->hasMany(InstallmentPlan::class)->orderBy('id');
     }
 
     public function invoices(): HasMany

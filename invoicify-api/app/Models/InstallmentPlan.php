@@ -23,6 +23,11 @@ class InstallmentPlan extends Model
         return $this->belongsTo(Client::class);
     }
 
+    public function property(): BelongsTo
+    {
+        return $this->belongsTo(Property::class);
+    }
+
     public function invoices(): HasMany
     {
         return $this->hasMany(Invoice::class);
