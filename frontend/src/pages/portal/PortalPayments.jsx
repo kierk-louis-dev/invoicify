@@ -32,7 +32,7 @@ export default function PortalPayments() {
   const columns = [
     { key: "date", header: "Date", render: (r) => <span className="num">{formatDate(r.date)}</span> },
     { key: "amount", header: "Amount", render: (r) => <span className="num font-medium text-ink">{formatCurrency(r.amount)}</span> },
-    { key: "reference", header: "Reference No.", render: (r) => <span className="num text-gray-600">{r.reference || "—"}</span> },
+    { key: "reference", header: "Reference No.", render: (r) => <span className="num text-gray-600">{r.reference || "-"}</span> },
     { key: "type", header: "Type" },
     {
       key: "actions",
@@ -53,7 +53,7 @@ export default function PortalPayments() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatTile icon={IconPayments} label="Total paid" value={formatCurrency(total)} />
         <StatTile icon={IconInvoice} label="Payments made" value={payments.length} />
-        <StatTile icon={IconCheck} label="Last payment" value={payments[0] ? formatDate(payments[0].date) : "—"} />
+        <StatTile icon={IconCheck} label="Last payment" value={payments[0] ? formatDate(payments[0].date) : "-"} />
       </div>
 
       <Card flush title="Payments">
@@ -94,7 +94,7 @@ export default function PortalPayments() {
                 ["Property", client.property?.name],
                 ["Date", formatDate(receipt.date)],
                 ["Mode", receipt.mode],
-                ["Reference No.", receipt.reference || "—"],
+                ["Reference No.", receipt.reference || "-"],
                 ["Type", receipt.type],
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4 py-2.5">

@@ -91,7 +91,7 @@ export default function ClientProfile() {
   const invoiceColumns = [
     { key: "id", header: "Invoice #", render: (r) => <span className="num">{r.id}</span> },
     ...(hasMany
-      ? [{ key: "property", header: "Property", render: (r) => propertyByPlan[r.planId] || "—" }]
+      ? [{ key: "property", header: "Property", render: (r) => propertyByPlan[r.planId] || "-" }]
       : []),
     { key: "period", header: "Period" },
     { key: "amount", header: "Amount", render: (r) => <span className="num">{formatCurrency(r.amount)}{r.lateFee > 0 && <span className="block text-xs font-normal text-red-600">+ {formatCurrency(r.lateFee)} late fee</span>}</span> },
@@ -104,7 +104,7 @@ export default function ClientProfile() {
     { key: "date", header: "Date", render: (r) => <span className="num">{formatDate(r.date)}</span> },
     { key: "amount", header: "Amount", render: (r) => <span className="num">{formatCurrency(r.amount)}</span> },
     { key: "mode", header: "Mode" },
-    { key: "reference", header: "Reference No.", render: (r) => <span className="num">{r.reference || "—"}</span> },
+    { key: "reference", header: "Reference No.", render: (r) => <span className="num">{r.reference || "-"}</span> },
     { key: "type", header: "Type" },
     { key: "verified", header: "Status", render: (r) => <StatusBadge status={r.verified ? "Verified" : "Pending"} /> },
   ];
@@ -115,7 +115,7 @@ export default function ClientProfile() {
     { key: "plan", header: "Plan", render: (r) => <span className="num">{formatCurrency(r.monthly)} × {r.termMonths}</span> },
     { key: "progress", header: "Paid", render: (r) => <span className="num">{r.paidInstallments} of {r.termMonths}</span> },
     { key: "balance", header: "Balance", render: (r) => <span className="num">{formatCurrency(r.balance)}</span> },
-    { key: "nextDueDate", header: "Next due", render: (r) => <span className="num">{r.nextDueDate ? formatDate(r.nextDueDate) : "—"}</span> },
+    { key: "nextDueDate", header: "Next due", render: (r) => <span className="num">{r.nextDueDate ? formatDate(r.nextDueDate) : "-"}</span> },
   ];
 
   return (

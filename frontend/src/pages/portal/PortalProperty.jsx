@@ -76,7 +76,7 @@ export default function PortalProperty() {
               <IconHome width={22} height={22} />
             </span>
             <div className="min-w-0">
-              <h2 className="text-base font-semibold leading-snug text-ink">{p.name || "—"}</h2>
+              <h2 className="text-base font-semibold leading-snug text-ink">{p.name || "-"}</h2>
               <span className="mt-1.5 inline-flex rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent-dark">
                 {p.type || "Property"}
               </span>

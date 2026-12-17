@@ -73,11 +73,11 @@ export default function PortalDashboard() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatTile icon={IconHome} label="Property" value={client.property?.name || "—"} hint={client.property?.type} />
+        <StatTile icon={IconHome} label="Property" value={client.property?.name || "-"} hint={client.property?.type} />
         <StatTile
           icon={IconPayments}
           label="Monthly installment"
-          value={client.plan ? formatCurrency(client.plan.monthly) : "—"}
+          value={client.plan ? formatCurrency(client.plan.monthly) : "-"}
           hint={client.plan ? `${client.plan.termMonths}-month plan` : undefined}
         />
         <StatTile icon={IconInvoice} label="Next due date" value={formatDate(client.dueDate)} />

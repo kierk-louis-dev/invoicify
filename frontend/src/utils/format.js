@@ -7,7 +7,7 @@ export function formatCurrency(amount) {
 }
 
 export function formatDate(dateStr, opts = {}) {
-  if (!dateStr) return "—";
+  if (!dateStr) return "-";
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr);
   const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(dateStr);
   if (Number.isNaN(d.getTime())) return dateStr;

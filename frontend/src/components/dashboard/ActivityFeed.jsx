@@ -50,7 +50,7 @@ export default function ActivityFeed({ events }) {
                         {e.clientName}
                       </Link>
                     ) : (
-                      "—"
+                      "-"
                     )}{" "}
                     · {formatRelative(e.at)}
                   </p>

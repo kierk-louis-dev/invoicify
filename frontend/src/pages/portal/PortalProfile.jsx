@@ -62,8 +62,8 @@ export default function PortalProfile() {
         <Card title="Property">
           <Details
             rows={[
-              ["Property", client.property?.name || "—"],
-              ["Type", client.property?.type || "—"],
+              ["Property", client.property?.name || "-"],
+              ["Type", client.property?.type || "-"],
               ["Total contract price", formatCurrency(client.property?.totalPrice || 0)],
             ]}
           />
@@ -72,7 +72,7 @@ export default function PortalProfile() {
           <Details
             rows={[
               ["Monthly installment", formatCurrency(client.plan?.monthly || 0)],
-              ["Term", client.plan ? `${client.plan.termMonths} months` : "—"],
+              ["Term", client.plan ? `${client.plan.termMonths} months` : "-"],
               ["Plan start date", formatDate(client.plan?.startDate)],
             ]}
           />

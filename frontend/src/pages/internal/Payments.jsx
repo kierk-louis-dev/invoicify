@@ -52,7 +52,7 @@ export default function Payments() {
     },
     { key: "amount", header: "Amount", render: (r) => <span className="num">{formatCurrency(r.amount)}</span> },
     { key: "mode", header: "Mode" },
-    { key: "reference", header: "Reference No.", render: (r) => <span className="num">{r.reference || "—"}</span> },
+    { key: "reference", header: "Reference No.", render: (r) => <span className="num">{r.reference || "-"}</span> },
     { key: "receiptNumber", header: "Receipt", render: (r) => <span className="num">{r.receiptNumber}</span> },
     { key: "type", header: "Type" },
   ];

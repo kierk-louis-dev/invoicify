@@ -37,7 +37,7 @@ export function addTiles(map) {
 
 /** 7.447800, 125.807800 -> "7.447800° N, 125.807800° E" */
 export function formatCoordinates(lat, lng) {
-  if (lat == null || lng == null || lat === "" || lng === "") return "—";
+  if (lat == null || lng == null || lat === "" || lng === "") return "-";
   const la = Number(lat);
   const lo = Number(lng);
   return `${Math.abs(la).toFixed(6)}° ${la >= 0 ? "N" : "S"}, ${Math.abs(lo).toFixed(6)}° ${lo >= 0 ? "E" : "W"}`;

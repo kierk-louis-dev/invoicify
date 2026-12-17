@@ -1,7 +1,7 @@
 # Invoicify Backend (Laravel REST API)
 
 This folder is an **overlay**: it contains only the Invoicify-specific files, meant to sit on top of
-a fresh Laravel install. You do not need vendor/ or a working artisan file inside this folder itself —
+a fresh Laravel install. You do not need vendor/ or a working artisan file inside this folder itself -
 `setup.ps1` builds that part for you.
 
 ## Requirements

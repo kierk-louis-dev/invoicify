@@ -60,7 +60,7 @@ export default function InvoiceReceiptModal({ invoice, onClose }) {
           <div className="grid grid-cols-2 gap-3 rounded-lg bg-gray-50 p-4">
             <div>
               <p className="text-xs text-gray-500">Received From</p>
-              <p className="mt-0.5 font-semibold text-ink">{data.clientName || "—"}</p>
+              <p className="mt-0.5 font-semibold text-ink">{data.clientName || "-"}</p>
               {data.propertyName && (
                 <p className="mt-0.5 text-xs text-gray-500">{data.propertyName}</p>
               )}

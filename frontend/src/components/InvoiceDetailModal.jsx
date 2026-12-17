@@ -61,13 +61,13 @@ export default function InvoiceDetailModal({ invoice, onClose }) {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-gray-100 p-3">
               <p className="text-xs font-medium text-gray-500">Client</p>
-              <p className="mt-1 font-medium text-ink">{data.clientName || "—"}</p>
+              <p className="mt-1 font-medium text-ink">{data.clientName || "-"}</p>
               {data.clientEmail && <p className="mt-0.5 text-xs text-gray-500">{data.clientEmail}</p>}
               {data.clientPhone && <p className="text-xs text-gray-500">{data.clientPhone}</p>}
             </div>
             <div className="rounded-lg border border-gray-100 p-3">
               <p className="text-xs font-medium text-gray-500">Property</p>
-              <p className="mt-1 font-medium text-ink">{data.propertyName || "—"}</p>
+              <p className="mt-1 font-medium text-ink">{data.propertyName || "-"}</p>
               {data.propertyType && <p className="mt-0.5 text-xs text-gray-500">{data.propertyType}</p>}
             </div>
           </div>
