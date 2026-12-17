@@ -25,7 +25,7 @@ function store(key, value) {
   try {
     localStorage.setItem(key, value);
   } catch {
-    /* private mode etc. — the preference just won't persist */
+    /* private mode etc. the preference just won't persist */
   }
 }
 

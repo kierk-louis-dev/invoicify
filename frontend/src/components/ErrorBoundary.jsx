@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Top-level error boundary — catches any render-time JavaScript error
+ * Top-level error boundary catches any render-time JavaScript error
  * and shows a friendly fallback instead of a blank white screen.
  * Usage: wrap <App /> with <ErrorBoundary /> in main.jsx.
  */

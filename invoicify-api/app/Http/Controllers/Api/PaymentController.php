@@ -15,7 +15,7 @@ use Illuminate\Validation\Rule;
 
 class PaymentController extends Controller
 {
-    /** GET /api/payments — full transaction history. */
+    /** GET /api/payments full transaction history. */
     public function index(Request $request)
     {
         $payments = Payment::with(['client', 'allocations.invoice', 'recorder'])

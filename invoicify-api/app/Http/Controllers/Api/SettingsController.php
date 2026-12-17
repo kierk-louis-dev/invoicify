@@ -26,7 +26,7 @@ class SettingsController extends Controller
         return response()->json(['data' => self::portalSettings()]);
     }
 
-    /** PUT /api/settings/portal (owner) — each section can be saved on its own. */
+    /** PUT /api/settings/portal (owner) each section can be saved on its own. */
     public function updatePortal(Request $request): JsonResponse
     {
         $data = $request->validate([

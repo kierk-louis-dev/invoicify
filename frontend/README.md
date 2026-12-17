@@ -1,7 +1,7 @@
-# Invoicify — Frontend (React + Vite)
+# Invoicify Frontend (React + Vite)
 
 Client invoicing and payment monitoring UI for **Love Realty**. It talks to the Laravel API that
-`../backend-overlay/setup.ps1` builds at `../invoicify-api`. All mock data has been removed — every
+`../backend-overlay/setup.ps1` builds at `../invoicify-api`. All mock data has been removed every
 screen loads real data.
 
 ## Run
@@ -35,4 +35,4 @@ Validation errors from the API (HTTP 422) are mapped back onto the matching form
 
 ## Notes
 * The token is kept in `localStorage` (`invoicify_token`) and expires after 8 hours.
-* Payments are never processed online — staff record payments made by cash, bank transfer or check.
+* Payments are never processed online staff record payments made by cash, bank transfer or check.

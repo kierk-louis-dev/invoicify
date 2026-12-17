@@ -32,7 +32,7 @@ export default function InvoiceReceiptModal({ invoice, onClose }) {
     <Modal
       open={Boolean(invoice)}
       onClose={onClose}
-      title={latestPayment ? `Receipt ${latestPayment.receiptNumber}` : `Receipt — ${data?.id || ""}`}
+      title={latestPayment ? `Receipt ${latestPayment.receiptNumber}` : `Receipt ${data?.id || ""}`}
       footer={footer}
       width="max-w-lg"
     >

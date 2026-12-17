@@ -3,7 +3,7 @@ import http from "./http.js";
 /**
  * One function per backend endpoint. Pages never call axios directly, so
  * if an endpoint changes there is exactly one place to edit.
- * Forms use camelCase; the API expects snake_case — mapped here.
+ * Forms use camelCase; the API expects snake_case mapped here.
  */
 const body = (promise) => promise.then((res) => res.data);
 const data = (promise) => body(promise).then((res) => res.data);
@@ -11,7 +11,7 @@ const data = (promise) => body(promise).then((res) => res.data);
 export const authApi = {
   // The role is NOT sent: the server decides it from the account.
   login: ({ email, password }) => body(http.post("/login", { email, password })),
-  // Which kind of account an email belongs to — only used for the login screen's hint. Resolves to { role, label }.
+  // Which kind of account an email belongs to only used for the login screen's hint. Resolves to { role, label }.
   checkRole: (email) => body(http.get("/auth/check-role", { params: { email } })),
   // Emails a reset link. The answer is the same whether or not the account exists.
   forgotPassword: (email) => body(http.post("/forgot-password", { email })),

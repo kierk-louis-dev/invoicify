@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 class PortalController extends Controller
 {
     /**
-     * GET /api/portal/me — the signed-in client's own record. There is no
+     * GET /api/portal/me the signed-in client's own record. There is no
      * client id in the URL on purpose: a client can never ask for someone else's data.
      */
     public function me(Request $request): ClientDetailResource
@@ -20,13 +20,13 @@ class PortalController extends Controller
 
         abort_if(! $client, 404, 'No client record is linked to this account.');
 
-        // Note: 'payments.recorder' is deliberately NOT loaded — staff names aren't shown to clients.
+        // Note: 'payments.recorder' is deliberately NOT loaded staff names aren't shown to clients.
         $client->load(['property', 'plan', 'invoices', 'payments.allocations.invoice']);
 
         return new ClientDetailResource($client);
     }
 
-    /** GET /api/portal/notifications — the reminders and receipts that were emailed to this client (newest first). */
+    /** GET /api/portal/notifications the reminders and receipts that were emailed to this client (newest first). */
     public function notifications(Request $request): JsonResponse
     {
         $client = $request->user()->client;

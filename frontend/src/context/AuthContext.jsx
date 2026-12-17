@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
     try {
       await authApi.logout();
     } catch {
-      /* token may already be invalid — still log out locally */
+      /* token may already be invalid still log out locally */
     }
     tokenStore.clear();
     setUser(null);

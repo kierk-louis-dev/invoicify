@@ -22,7 +22,7 @@ export default function Login() {
   const { addToast } = useToast();
   const navigate = useNavigate();
 
-  // Work out which kind of account the email belongs to (shown as a hint only — the server
+  // Work out which kind of account the email belongs to (shown as a hint only the server
   // decides the real role when the person signs in).
   useEffect(() => {
     const value = email.trim();

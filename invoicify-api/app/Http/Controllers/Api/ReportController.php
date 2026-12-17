@@ -27,7 +27,7 @@ class ReportController extends Controller
         ]]);
     }
 
-    /** GET /api/reports/export — Excel workbook (Clients sheet + Payments sheet). */
+    /** GET /api/reports/export Excel workbook (Clients sheet + Payments sheet). */
     public function export(): BinaryFileResponse
     {
         return Excel::download(new ReportsExport, 'invoicify-report-'.now()->format('Ymd').'.xlsx');

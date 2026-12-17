@@ -53,7 +53,7 @@ class ClientController extends Controller
     }
 
     /**
-     * POST /api/clients — creates the client, property, installment plan, invoice schedule and portal login,
+     * POST /api/clients creates the client, property, installment plan, invoice schedule and portal login,
      * then emails the client their sign-in details. If the email can't be sent, the temporary password is
      * returned once so staff can hand it over; otherwise it is never exposed.
      */
@@ -89,7 +89,7 @@ class ClientController extends Controller
             ->setStatusCode(201);
     }
 
-    /** POST /api/clients/{client}/properties — add another property (with its own plan and invoices) to this client. */
+    /** POST /api/clients/{client}/properties add another property (with its own plan and invoices) to this client. */
     public function addProperty(Request $request, Client $client, ClientOnboardingService $onboarding): JsonResponse
     {
         $data = $request->validate([
@@ -111,7 +111,7 @@ class ClientController extends Controller
         return $this->show($client->refresh())->response()->setStatusCode(201);
     }
 
-    /** GET /api/clients/{client}/history — one newest-first timeline of everything that happened for this client. */
+    /** GET /api/clients/{client}/history one newest-first timeline of everything that happened for this client. */
     public function history(Client $client): JsonResponse
     {
         $client->load(['plans.property', 'payments']);
@@ -154,7 +154,7 @@ class ClientController extends Controller
         ]);
     }
 
-    /** POST /api/clients/{client}/reset-password — new one-time temporary password for the client's portal login. */
+    /** POST /api/clients/{client}/reset-password new one-time temporary password for the client's portal login. */
     public function resetPassword(Client $client, TemporaryPasswordService $passwords): JsonResponse
     {
         $user = User::where('client_id', $client->id)->where('role', User::ROLE_CLIENT)->first();
@@ -247,7 +247,7 @@ class ClientController extends Controller
         return response()->noContent();
     }
 
-    /** POST /api/clients/{id}/restore — bring an archived client (and their portal login) back. */
+    /** POST /api/clients/{id}/restore bring an archived client (and their portal login) back. */
     public function restore(int $id): ClientResource
     {
         $client = Client::onlyTrashed()->findOrFail($id);
@@ -260,7 +260,7 @@ class ClientController extends Controller
         return new ClientResource($client->fresh(['property', 'plan', 'invoices']));
     }
 
-    /** DELETE /api/clients/{id}/permanent — owner only; only works on archived clients and erases their invoices and payments. */
+    /** DELETE /api/clients/{id}/permanent owner only; only works on archived clients and erases their invoices and payments. */
     public function forceDelete(int $id): Response
     {
         $client = Client::onlyTrashed()->findOrFail($id);

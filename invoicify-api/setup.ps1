@@ -1,5 +1,5 @@
 <#
-  Invoicify backend setup — run this once from inside this
+  Invoicify backend setup run this once from inside this
   "invoicify-backend-overlay" folder.
 
   What it does:

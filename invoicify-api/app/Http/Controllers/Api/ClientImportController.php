@@ -18,7 +18,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date as ExcelDate;
 use Throwable;
 
 /**
- * POST /api/clients/import — bulk-create clients from an .xlsx / .xls / .csv file.
+ * POST /api/clients/import bulk-create clients from an .xlsx / .xls / .csv file.
  *
  * Partial import: every row is checked on its own. Good rows are imported; bad rows
  * (blank required field, wrong date/number, duplicate email, ...) are skipped and
@@ -225,7 +225,7 @@ class ClientImportController extends Controller
         }
         $reader->setReadDataOnly(true);
 
-        // (null value, calculate formulas, DON'T format — so dates arrive as Excel serial numbers)
+        // (null value, calculate formulas, DON'T format so dates arrive as Excel serial numbers)
         return $reader->load($path)->getActiveSheet()->toArray(null, true, false, false);
     }
 

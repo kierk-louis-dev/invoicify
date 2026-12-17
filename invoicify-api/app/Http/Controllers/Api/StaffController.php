@@ -29,7 +29,7 @@ class StaffController extends Controller
         return response()->json(['data' => $users->map(fn (User $u) => $this->payload($u))->values()]);
     }
 
-    /** POST /api/staff — creates a staff login with a one-time temporary password. */
+    /** POST /api/staff creates a staff login with a one-time temporary password. */
     public function store(Request $request, TemporaryPasswordService $passwords): JsonResponse
     {
         $data = $request->validate([
@@ -53,7 +53,7 @@ class StaffController extends Controller
         ], 201);
     }
 
-    /** PATCH /api/staff/{staff} — rename, change email, activate / deactivate. */
+    /** PATCH /api/staff/{staff} rename, change email, activate / deactivate. */
     public function update(Request $request, User $staff): JsonResponse
     {
         $this->ensureStaff($staff);
@@ -81,7 +81,7 @@ class StaffController extends Controller
         return response()->json(['data' => $this->payload($staff->fresh())]);
     }
 
-    /** POST /api/staff/{staff}/reset-password — new temporary password; emailed to the staff member and shown to the owner once. */
+    /** POST /api/staff/{staff}/reset-password new temporary password; emailed to the staff member and shown to the owner once. */
     public function resetPassword(User $staff, TemporaryPasswordService $passwords, NotificationService $notifications): JsonResponse
     {
         $this->ensureStaff($staff);
@@ -96,7 +96,7 @@ class StaffController extends Controller
     }
 
     /**
-     * DELETE /api/staff/{staff} — permanently removes a staff login. Payments they recorded keep their history
+     * DELETE /api/staff/{staff} permanently removes a staff login. Payments they recorded keep their history
      * (the "recorded by" link is simply cleared). The owner account can never be deleted here.
      */
     public function destroy(User $staff): Response

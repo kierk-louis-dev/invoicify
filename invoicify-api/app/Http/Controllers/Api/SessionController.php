@@ -35,7 +35,7 @@ class SessionController extends Controller
         return response()->json(['data' => $rows]);
     }
 
-    /** DELETE /api/sessions/{id} — sign one other device out. */
+    /** DELETE /api/sessions/{id} sign one other device out. */
     public function destroy(Request $request, int $id): JsonResponse
     {
         $user = $request->user();
@@ -52,7 +52,7 @@ class SessionController extends Controller
         return response()->json(['message' => 'Device signed out.']);
     }
 
-    /** DELETE /api/sessions — sign out every device except this one. */
+    /** DELETE /api/sessions sign out every device except this one. */
     public function destroyOthers(Request $request): JsonResponse
     {
         $user = $request->user();

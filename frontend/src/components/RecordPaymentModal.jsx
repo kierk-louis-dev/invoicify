@@ -25,7 +25,7 @@ export function defaultPaymentAmount(client) {
   return amount ? String(Math.round(amount * 100) / 100) : "";
 }
 
-/** "Record Payment" — opens with the amount already set to the client's monthly installment. */
+/** "Record Payment" opens with the amount already set to the client's monthly installment. */
 export default function RecordPaymentModal({ open, client, onClose, onSaved }) {
   const { addToast } = useToast();
   const [form, setForm] = useState({ amount: "", mode: "Cash", reference: "", paidAt: today() });

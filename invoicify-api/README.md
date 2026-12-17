@@ -1,4 +1,4 @@
-# Invoicify — Backend (Laravel REST API)
+# Invoicify Backend (Laravel REST API)
 
 This folder is an **overlay**: it contains only the Invoicify-specific files, meant to sit on top of
 a fresh Laravel install. You do not need vendor/ or a working artisan file inside this folder itself —
@@ -7,7 +7,7 @@ a fresh Laravel install. You do not need vendor/ or a working artisan file insid
 ## Requirements
 PHP 8.2+, Composer, MySQL (XAMPP/Laragon is fine).
 
-## Setup — Windows (recommended path)
+## Setup Windows (recommended path)
 
 1. Extract this zip so `invoicify-backend-overlay` sits **next to** (not inside) the project folder
    you want the API built in, e.g.:
@@ -24,13 +24,13 @@ PHP 8.2+, Composer, MySQL (XAMPP/Laragon is fine).
    ```
    This creates the Laravel project (or reuses one that's already there), installs
    `laravel/sanctum` and a PHP-8.2-compatible `maatwebsite/excel`, and copies every file
-   in this overlay on top — all in one run, so there's no command to mistype.
+   in this overlay on top all in one run, so there's no command to mistype.
 3. Follow the 3 steps it prints at the end: edit `.env`, `php artisan migrate --seed`, `php artisan serve`.
 
 Installing somewhere other than the default sibling `invoicify-api` folder:
 `.\setup.ps1 -Target "C:\path\to\invoicify-api"`
 
-## Setup — manual / macOS / Linux
+## Setup manual / macOS / Linux
 ```bash
 composer create-project laravel/laravel:^12.0 invoicify-api
 cd invoicify-api
@@ -68,7 +68,7 @@ your `php.ini` and restart.
 | Method & path | Who | Purpose |
 |---|---|---|
 | POST `/api/login` | public | `{email, password}` → `{token, user}` (role comes from the account) |
-| GET `/api/auth/check-role?email=` | public, throttled | `{role}` — only drives the login screen hint |
+| GET `/api/auth/check-role?email=` | public, throttled | `{role}` only drives the login screen hint |
 | POST `/api/user/update-profile`, `/update-email`, `/change-password` | any | self-service; email/password need `current_password` |
 | GET `/api/me`, POST `/api/logout` | any | session |
 | PUT `/api/password` | any | change your own password (`current_password`, `password`, `password_confirmation`) |
@@ -86,23 +86,23 @@ your `php.ini` and restart.
 
 ## First login for a new client
 `POST /api/clients` creates the client, property, installment plan, full invoice schedule, **and** a
-portal login with a random temporary password — returned exactly once in the response
+portal login with a random temporary password returned exactly once in the response
 (`temporaryPassword`) for staff to hand over. That account's `mustChangePassword` flag comes back
 `true` on login; the frontend doesn't act on it yet (see "Next frontend step" below), but the
 endpoint to change it, `PUT /api/password`, already exists and is tested.
 
 ## Business rules enforced here
-* No online payments — payments are only **recorded** (Cash, Bank Transfer, Check); reference no. required for non-cash and must be unique.
+* No online payments payments are only **recorded** (Cash, Bank Transfer, Check); reference no. required for non-cash and must be unique.
 * A payment is applied to the oldest unpaid invoice first and can span several; it can't exceed the balance owed.
-* Invoice status (Paid / Due Soon / Overdue / Upcoming) is derived from dates on every read — never stale.
+* Invoice status (Paid / Due Soon / Overdue / Upcoming) is derived from dates on every read never stale.
 * A client with an outstanding balance can't be archived. Archiving keeps history and disables the portal login.
 * Role checks (`role:` middleware) run on the server for every route.
 
 ## Known limits / next steps
-* Lists (clients, invoices, payments) return everything (capped at 1000) — add pagination if data grows.
+* Lists (clients, invoices, payments) return everything (capped at 1000) add pagination if data grows.
 * Money uses decimal columns with float arithmetic rounded to 2 places; fine for this scale.
 * Tokens expire after 8 hours. There's no "forgot password" flow (a client who's locked out needs
-  staff to reset them manually in `tinker` for now) — only "change my known password" is built.
+  staff to reset them manually in `tinker` for now) only "change my known password" is built.
 * **Next frontend step:** the login response includes `mustChangePassword`; the frontend doesn't
   redirect on it yet. Wire that up before handing out temporary passwords for real, otherwise a new
   client can keep using the temporary one indefinitely.

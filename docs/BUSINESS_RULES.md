@@ -1,4 +1,4 @@
-# Invoicify — Business Rules (Love Realty)
+# Invoicify Business Rules (Love Realty)
 
 These are the client's rules as the system implements them. Each rule has automated tests (see the last column).
 Values in **bold** are settings in `invoicify-api/config/invoicify.php` and can be changed through environment variables.

@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     /**
-     * GET /api/auth/check-role?email=... — powers the login screen's "Signing in as ..." hint.
+     * GET /api/auth/check-role?email=... powers the login screen's "Signing in as ..." hint.
      * Only returns a role for an active account; it is a convenience, never an authorization step
      * (login below decides the role from the database). Throttled to slow down email probing.
      */

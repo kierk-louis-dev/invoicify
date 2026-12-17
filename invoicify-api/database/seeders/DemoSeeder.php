@@ -14,12 +14,12 @@ use App\Services\PaymentService;
 use Illuminate\Database\Seeder;
 
 /**
- * DEMO ONLY — run with: php artisan db:seed --class=DemoSeeder
+ * DEMO ONLY run with: php artisan db:seed --class=DemoSeeder
  * Demo data mirroring the prototype (Maria, Juan, Ana, Carlos, Liza + Rico).
  * Dates are relative to "today" so the demo always shows realistic
  * Overdue / Due Soon / Current / Fully Paid statuses.
  *
- * Demo password for every account: password123  — CHANGE OR DELETE before real use.
+ * Demo password for every account: password123  CHANGE OR DELETE before real use.
  */
 class DemoSeeder extends Seeder
 {
@@ -113,7 +113,7 @@ class DemoSeeder extends Seeder
                 $at = $when($invoice->due_date->copy()->addDay()->setTime(9, 2));
                 $entries[] = [
                     $client, $invoice, null, 'Overdue Notice',
-                    "Your installment is overdue — {$property}",
+                    "Your installment is overdue {$property}",
                     "Our records show that your installment for {$property} ({$invoice->number}) of ₱{$amount} was due on {$dueLong} and has not been paid yet.",
                     $at, 'Sent', null,
                 ];
@@ -123,7 +123,7 @@ class DemoSeeder extends Seeder
                 $failed = $client->email === 'rico.villanueva@example.com';
                 $entries[] = [
                     $client, $invoice, null, 'Due Soon Reminder',
-                    "Installment due {$invoice->due_date->format('M j')} — {$property}",
+                    "Installment due {$invoice->due_date->format('M j')} {$property}",
                     "This is a friendly reminder that your installment for {$property} ({$invoice->number}) of ₱{$amount} is due on {$dueLong}.",
                     $at, $failed ? 'Failed' : 'Sent',
                     $failed ? 'Connection could not be established with the mail server.' : null,

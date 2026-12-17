@@ -20,7 +20,7 @@ export function niceScale(rawMax, targetTicks = 5) {
   return { max: top, step, ticks };
 }
 
-/** ₱1.33M / ₱450K / ₱950 — used for on-chart labels when there isn't room for the full amount. */
+/** ₱1.33M / ₱450K / ₱950 used for on-chart labels when there isn't room for the full amount. */
 export function formatCompactCurrency(amount) {
   const n = Number(amount) || 0;
   const abs = Math.abs(n);

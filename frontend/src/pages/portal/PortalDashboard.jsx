@@ -16,7 +16,7 @@ function Empty({ children }) {
   return <p className="px-5 pb-6 pt-1 text-sm text-gray-400">{children}</p>;
 }
 
-// GET /api/portal/me — the API only ever returns the signed-in client's own record.
+// GET /api/portal/me the API only ever returns the signed-in client's own record.
 export default function PortalDashboard() {
   const { data: client, loading, error, reload } = useFetch(() => portalApi.me(), []);
   // Optional extras from the owner's Settings; if this request fails the dashboard still works.

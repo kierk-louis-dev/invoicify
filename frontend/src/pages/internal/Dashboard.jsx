@@ -16,7 +16,7 @@ import { usePreferences } from "../../context/PreferencesContext.jsx";
 import { dashboardApi } from "../../api/services.js";
 import { formatCurrency, formatDate } from "../../utils/format.js";
 
-// GET /api/dashboard — owners receive revenue figures + monthly chart;
+// GET /api/dashboard owners receive revenue figures + monthly chart;
 // staff receive operational counts + the follow-up list only.
 export default function Dashboard() {
   const { role } = useAuth();

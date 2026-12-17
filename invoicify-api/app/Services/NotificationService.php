@@ -30,7 +30,7 @@ class NotificationService
             .' is due on '.$invoice->due_date->format('F j, Y').".\n\n"
             .$this->howToPay();
 
-        return $this->send($client, 'Due Soon Reminder', "Installment due {$invoice->due_date->format('M j')} — {$property}", $body, $invoice);
+        return $this->send($client, 'Due Soon Reminder', "Installment due {$invoice->due_date->format('M j')} {$property}", $body, $invoice);
     }
 
     public function sendOverdueNotice(Invoice $invoice): NotificationLog
@@ -45,7 +45,7 @@ class NotificationService
             ."\n\nIf you have already paid, please send your proof of payment to your account officer so we can record it.\n\n"
             .$this->howToPay();
 
-        return $this->send($client, 'Overdue Notice', "Your installment is overdue — {$property}", $body, $invoice);
+        return $this->send($client, 'Overdue Notice', "Your installment is overdue {$property}", $body, $invoice);
     }
 
     /**
@@ -67,7 +67,7 @@ class NotificationService
         return $this->send(
             $client,
             'Client Welcome',
-            'Welcome to Invoicify — your client portal login',
+            'Welcome to Invoicify your client portal login',
             $intro.$temporaryPassword.$outro,
             null,
             null,
@@ -115,7 +115,7 @@ class NotificationService
         $client = $payment->client;
 
         $applied = $payment->allocations
-            ->map(fn ($a) => '  • '.$a->invoice->number.' — ₱'.number_format($a->amount, 2))
+            ->map(fn ($a) => '  • '.$a->invoice->number.' ₱'.number_format($a->amount, 2))
             ->implode("\n");
 
         $body = "Hello {$client->name},\n\n"

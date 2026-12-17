@@ -13,7 +13,7 @@ use Laravel\Sanctum\PersonalAccessToken;
 /** Self-service account edits for every role (owner, staff and client). */
 class ProfileController extends Controller
 {
-    /** POST /api/user/update-profile — change your display name. */
+    /** POST /api/user/update-profile change your display name. */
     public function updateProfile(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -30,7 +30,7 @@ class ProfileController extends Controller
         return response()->json(['message' => 'Profile updated.', 'user' => $user->fresh()->sessionPayload()]);
     }
 
-    /** POST /api/user/update-email — needs the current password. Clients' client record is kept in sync. */
+    /** POST /api/user/update-email needs the current password. Clients' client record is kept in sync. */
     public function updateEmail(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -54,7 +54,7 @@ class ProfileController extends Controller
         return response()->json(['message' => 'Email updated.', 'user' => $user->fresh()->sessionPayload()]);
     }
 
-    /** PUT /api/password and POST /api/user/change-password — change your own password. */
+    /** PUT /api/password and POST /api/user/change-password change your own password. */
     public function updatePassword(Request $request): JsonResponse
     {
         $data = $request->validate([

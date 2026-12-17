@@ -338,7 +338,7 @@ export default function Clients() {
       <Modal
         open={pickerOpen}
         onClose={closePicker}
-        title="Add a property — choose a client"
+        title="Add a property choose a client"
         width="max-w-lg"
         footer={
           <Button variant="ghost" onClick={closePicker}>
@@ -406,7 +406,7 @@ export default function Clients() {
       <Modal
         open={!!created}
         onClose={() => setCreated(null)}
-        title={created?.sent ? "Client added — login emailed" : "Client added — send the login yourself"}
+        title={created?.sent ? "Client added login emailed" : "Client added send the login yourself"}
         footer={<Button onClick={() => setCreated(null)}>Done</Button>}
       >
         {created && (
@@ -420,7 +420,7 @@ export default function Clients() {
               <>
                 <p className="rounded-lg bg-amber-50 px-3 py-2 text-amber-800">
                   <strong>{created.name}</strong> was added, but the welcome email could not be sent
-                  {created.error ? ` (${created.error})` : ""}. Share these sign-in details with them directly — the
+                  {created.error ? ` (${created.error})` : ""}. Share these sign-in details with them directly the
                   temporary password is shown <strong>only once</strong>. You can also use <em>Resend</em> in
                   Notifications later.
                 </p>
@@ -517,7 +517,7 @@ export default function Clients() {
           <div className="space-y-3 text-sm text-gray-600">
             <p>
               <strong>{imported.message}</strong> Each client has a portal login with a temporary password. The passwords
-              are shown <strong>only once</strong> — download the list now and keep it somewhere safe.
+              are shown <strong>only once</strong> download the list now and keep it somewhere safe.
             </p>
             {imported.rejected > 0 && (
               <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-700">
