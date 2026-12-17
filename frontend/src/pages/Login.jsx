@@ -126,7 +126,7 @@ export default function Login() {
           <p>
             {detected ? (
               <>
-                {t("login.signingInAs")} <strong>{t(`role.${detected}`)}</strong> — {t(`login.desc.${detected}`)}
+                {t("login.signingInAs")} <strong>{t(`role.${detected}`)}</strong> {t(`login.desc.${detected}`)}
               </>
             ) : (
               t("login.helper.default")
