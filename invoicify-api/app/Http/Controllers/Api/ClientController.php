@@ -99,6 +99,11 @@ class ClientController extends Controller
             'monthly_amount' => ['required', 'numeric', 'min:1'],
             'term_months' => ['required', 'integer', 'min:1', 'max:120'],
             'first_due_date' => ['required', 'date'],
+            // Optional map pin
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'location_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 
         $onboarding->addProperty($client, $data);

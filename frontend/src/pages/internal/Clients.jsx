@@ -8,9 +8,10 @@ import Button from "../../components/Button.jsx";
 import Modal from "../../components/Modal.jsx";
 import ConfirmModal from "../../components/ConfirmModal.jsx";
 import ClientFormModal from "../../components/ClientFormModal.jsx";
+import AddPropertyModal from "../../components/AddPropertyModal.jsx";
 import Tabs from "../../components/Tabs.jsx";
 import ErrorState from "../../components/ErrorState.jsx";
-import { IconPlus, IconEdit, IconArchive, IconRestore, IconTrash, IconEye, IconSearch } from "../../components/icons.jsx";
+import { IconPlus, IconHome, IconEdit, IconArchive, IconRestore, IconTrash, IconEye, IconSearch } from "../../components/icons.jsx";
 import { useToast } from "../../components/Toast.jsx";
 import useFetch from "../../hooks/useFetch.js";
 import { clientsApi } from "../../api/services.js";
@@ -51,6 +52,9 @@ export default function Clients() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [addOpen, setAddOpen] = useState(false);
   const [editing, setEditing] = useState(null); // client being edited
+  const [addingProperty, setAddingProperty] = useState(null); // existing client getting another property
+  const [pickerOpen, setPickerOpen] = useState(false); // "choose a client" step for the header button
+  const [pickerQuery, setPickerQuery] = useState("");
   const [created, setCreated] = useState(null); // result of adding a client, shown once
   const [confirm, setConfirm] = useState(null); // { client, action: "archive" | "delete" }
   const [working, setWorking] = useState(false);
@@ -99,6 +103,30 @@ export default function Clients() {
     setEditing(null);
     refreshAll();
     addToast(`${updated.name}'s details were updated.`, "success");
+  }
+
+  function closePicker() {
+    setPickerOpen(false);
+    setPickerQuery("");
+  }
+
+  function choosePickerClient(c) {
+    closePicker();
+    setAddingProperty(c);
+  }
+
+  const pickerClients = useMemo(() => {
+    const q = pickerQuery.trim().toLowerCase();
+    return (clients || []).filter(
+      (c) => !q || c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || c.property?.name.toLowerCase().includes(q)
+    );
+  }, [clients, pickerQuery]);
+
+  function handlePropertyAdded(updated) {
+    const name = addingProperty?.name ?? updated?.name;
+    setAddingProperty(null);
+    refreshAll();
+    addToast(`New property added to ${name}.`, "success");
   }
 
   async function handleConfirm() {
@@ -187,6 +215,9 @@ export default function Clients() {
             <Link to={`/clients/${c.id}`} className="hover:text-accent" title="View profile" aria-label={`View ${c.name}`}>
               <IconEye width={16} height={16} />
             </Link>
+            <button onClick={() => setAddingProperty(c)} className="hover:text-accent" title="Add another property" aria-label={`Add property for ${c.name}`}>
+              <IconHome width={16} height={16} />
+            </button>
             <button onClick={() => setEditing(c)} className="hover:text-accent" title="Edit details" aria-label={`Edit ${c.name}`}>
               <IconEdit width={16} height={16} />
             </button>
@@ -235,6 +266,9 @@ export default function Clients() {
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => setImportOpen(true)}>
               {t("clients.import")}
+            </Button>
+            <Button variant="outline" onClick={() => setPickerOpen(true)}>
+              <IconHome width={16} height={16} /> Add Property
             </Button>
             <Button onClick={() => setAddOpen(true)}>
               <IconPlus width={16} height={16} /> {t("clients.add")}
@@ -300,6 +334,50 @@ export default function Clients() {
 
       <ClientFormModal open={addOpen} mode="add" onClose={() => setAddOpen(false)} onSaved={handleAdded} />
       <ClientFormModal open={!!editing} mode="edit" client={editing} onClose={() => setEditing(null)} onSaved={handleEdited} />
+
+      <Modal
+        open={pickerOpen}
+        onClose={closePicker}
+        title="Add a property — choose a client"
+        width="max-w-lg"
+        footer={
+          <Button variant="ghost" onClick={closePicker}>
+            Cancel
+          </Button>
+        }
+      >
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2">
+            <IconSearch width={16} height={16} className="text-gray-400" />
+            <input
+              autoFocus
+              value={pickerQuery}
+              onChange={(e) => setPickerQuery(e.target.value)}
+              placeholder="Search existing clients by name, property, or email"
+              aria-label="Search existing clients"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-gray-400"
+            />
+          </div>
+          <ul className="max-h-72 divide-y divide-gray-100 overflow-y-auto rounded-lg border border-gray-200">
+            {pickerClients.length === 0 && <li className="px-3 py-6 text-center text-sm text-gray-500">No matching clients.</li>}
+            {pickerClients.map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => choosePickerClient(c)} className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-gray-50">
+                  <span className="font-medium text-ink">{c.name}</span>
+                  <span className="ml-3 truncate text-xs text-gray-500">{c.property?.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Modal>
+
+      <AddPropertyModal
+        open={!!addingProperty}
+        client={addingProperty}
+        onClose={() => setAddingProperty(null)}
+        onSaved={handlePropertyAdded}
+      />
 
       <ConfirmModal
         open={!!confirm}

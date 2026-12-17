@@ -77,6 +77,10 @@ class ClientOnboardingService
                 'name' => $data['property_name'],
                 'type' => $data['property_type'],
                 'total_price' => $data['total_price'],
+                'latitude' => $data['latitude'] ?? null,
+                'longitude' => $data['longitude'] ?? null,
+                'address' => $data['address'] ?? null,
+                'location_notes' => $data['location_notes'] ?? null,
             ]);
 
             $plan = InstallmentPlan::create([

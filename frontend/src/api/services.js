@@ -122,6 +122,7 @@ export const clientsApi = {
         monthly_amount: f.monthlyAmount,
         term_months: f.termMonths,
         first_due_date: f.firstDueDate,
+        ...locationPayload(f),
       })
     ),
   // Resolves to [{ type, title, detail, date }] newest first.
