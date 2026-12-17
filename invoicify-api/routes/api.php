@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 Route::get('/auth/check-role', [AuthController::class, 'checkRole'])->middleware('throttle:30,1');
-
+Route::get('/version', fn () => ['commit' => substr((string) env('RENDER_GIT_COMMIT', 'local'), 0, 7)]);
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);

@@ -5,7 +5,7 @@ import Avatar from "../components/Avatar.jsx";
 import { IconLogout, IconClose } from "../components/icons.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { usePreferences } from "../context/PreferencesContext.jsx";
-
+import CommitBadge from "../components/CommitBadge.jsx";
 /**
  * The one sidebar used by Owner, Staff and Client. `items` = [{ to, label, icon }] (labels already translated).
  * On screens below `lg` it becomes a slide-in drawer controlled by `open` / `onClose`.
@@ -69,6 +69,7 @@ export default function Sidebar({ items, tagline, open = false, onClose = () => 
             {t("common.logout")}
           </button>
         </div>
+        <CommitBadge className="px-4 pb-3 !text-white/40" />
       </aside>
     </>
   );

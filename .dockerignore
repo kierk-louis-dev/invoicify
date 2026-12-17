@@ -1,0 +1,6 @@
+.git
+**/node_modules
+**/vendor
+**/.env
+invoicify-api/storage/logs/*.log
+invoicify-api/database/database.sqlite

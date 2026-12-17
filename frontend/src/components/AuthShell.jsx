@@ -3,6 +3,7 @@ import Logo, { LogoMark } from "./Logo.jsx";
 import { IconCheck } from "./icons.jsx";
 import { usePreferences } from "../context/PreferencesContext.jsx";
 import { LANGUAGES } from "../i18n/translations.js";
+import CommitBadge from "./CommitBadge.jsx";
 
 /**
  * Shared frame for the signed-out screens (sign in, forgot / reset / change password):
@@ -70,6 +71,7 @@ export default function AuthShell({ children, wide = false }) {
             </button>
           ))}
         </div>
+          <CommitBadge className="pb-4 text-center" />
       </main>
     </div>
   );

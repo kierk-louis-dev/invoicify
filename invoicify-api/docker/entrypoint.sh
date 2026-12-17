@@ -32,4 +32,4 @@ php artisan invoicify:apply-late-fees --no-interaction || true
 php artisan config:clear >/dev/null 2>&1 || true
 
 echo "[invoicify] API ready on http://localhost:8000"
-exec php artisan serve --host=0.0.0.0 --port=8000
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-8000}"
