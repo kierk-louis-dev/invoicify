@@ -22,7 +22,7 @@ class NotificationService
     public function sendDueSoonReminder(Invoice $invoice): NotificationLog
     {
         $client = $invoice->client;
-        $property = $client->property?->name ?? 'your property';
+        $property = $invoice->plan?->property?->name ?? $client->property?->name ?? 'your property';
 
         $body = "Hello {$client->name},\n\n"
             ."This is a friendly reminder that your installment for {$property} "
@@ -36,7 +36,7 @@ class NotificationService
     public function sendOverdueNotice(Invoice $invoice): NotificationLog
     {
         $client = $invoice->client;
-        $property = $client->property?->name ?? 'your property';
+        $property = $invoice->plan?->property?->name ?? $client->property?->name ?? 'your property';
 
         $body = "Hello {$client->name},\n\n"
             ."Our records show that your installment for {$property} ({$invoice->number}) "

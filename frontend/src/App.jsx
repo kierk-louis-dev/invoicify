@@ -25,6 +25,7 @@ import PortalProfile from "./pages/portal/PortalProfile.jsx";
 import PortalInvoices from "./pages/portal/PortalInvoices.jsx";
 import PortalPayments from "./pages/portal/PortalPayments.jsx";
 import PortalProperty from "./pages/portal/PortalProperty.jsx";
+import PortalNotifications from "./pages/portal/PortalNotifications.jsx";
 import Settings from "./pages/Settings.jsx";
 
 export default function App() {
@@ -95,6 +96,7 @@ export default function App() {
         <Route path="/portal/profile" element={<PortalProfile />} />
         <Route path="/portal/invoices" element={<PortalInvoices />} />
         <Route path="/portal/payments" element={<PortalPayments />} />
+        <Route path="/portal/notifications" element={<PortalNotifications />} />
       </Route>
 
       <Route path="*" element={<NotFound />} />

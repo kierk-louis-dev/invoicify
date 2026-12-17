@@ -112,6 +112,20 @@ export const clientsApi = {
         paid_at: f.paidAt || null,
       })
     ),
+  // Add another property + installment plan to an existing client. Resolves to the updated client.
+  addProperty: (id, f) =>
+    data(
+      http.post(`/clients/${id}/properties`, {
+        property_name: f.propertyName,
+        property_type: f.propertyType,
+        total_price: f.totalPrice,
+        monthly_amount: f.monthlyAmount,
+        term_months: f.termMonths,
+        first_due_date: f.firstDueDate,
+      })
+    ),
+  // Resolves to [{ type, title, detail, date }] newest first.
+  history: (id) => data(http.get(`/clients/${id}/history`)),
 };
 
 export const staffApi = {

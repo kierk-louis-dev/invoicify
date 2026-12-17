@@ -12,6 +12,7 @@ class InvoiceResource extends JsonResource
         return [
             'id' => $this->number,              // INV-00012 (display id) 
             'dbId' => $this->id,
+            'planId' => $this->installment_plan_id,
             'installment' => $this->sequence,
             'period' => $this->due_date->format('F Y'),
             'amount' => $this->amount,
@@ -26,12 +27,12 @@ class InvoiceResource extends JsonResource
             'clientEmail' => $this->whenLoaded('client', fn () => $this->client?->email),
             'clientPhone' => $this->whenLoaded('client', fn () => $this->client?->phone),
             'propertyName' => $this->when(
-                $this->relationLoaded('client') && $this->client?->relationLoaded('property'),
-                fn () => $this->client->property?->name
+                $this->relationLoaded('plan') && $this->plan?->relationLoaded('property'),
+                fn () => $this->plan->property?->name
             ),
             'propertyType' => $this->when(
-                $this->relationLoaded('client') && $this->client?->relationLoaded('property'),
-                fn () => $this->client->property?->type
+                $this->relationLoaded('plan') && $this->plan?->relationLoaded('property'),
+                fn () => $this->plan->property?->type
             ),
             'termMonths' => $this->whenLoaded('plan', fn () => $this->plan?->term_months),
             'reminderSentAt' => $this->reminder_sent_at?->toIso8601String(),

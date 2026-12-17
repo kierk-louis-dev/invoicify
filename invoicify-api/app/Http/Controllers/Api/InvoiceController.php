@@ -38,7 +38,7 @@ class InvoiceController extends Controller
     /** GET /api/invoices/{invoice} — full invoice details and payment allocations. */
     public function show(Invoice $invoice): InvoiceResource
     {
-        $invoice->load(['client.property', 'plan', 'allocations.payment.recorder']);
+        $invoice->load(['client', 'plan.property', 'allocations.payment.recorder']);
 
         return new InvoiceResource($invoice);
     }

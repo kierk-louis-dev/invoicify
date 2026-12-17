@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ClientDetailResource;
 use App\Http\Resources\ClientResource;
 use App\Models\Client;
+use App\Models\NotificationLog;
 use App\Models\User;
 use App\Services\ClientOnboardingService;
 use App\Services\InvoiceScheduleService;
@@ -86,6 +87,66 @@ class ClientController extends Controller
             ])
             ->response()
             ->setStatusCode(201);
+    }
+
+    /** POST /api/clients/{client}/properties — add another property (with its own plan and invoices) to this client. */
+    public function addProperty(Request $request, Client $client, ClientOnboardingService $onboarding): JsonResponse
+    {
+        $data = $request->validate([
+            'property_name' => ['required', 'string', 'max:160'],
+            'property_type' => ['required', 'string', 'max:80'],
+            'total_price' => ['required', 'numeric', 'min:0'],
+            'monthly_amount' => ['required', 'numeric', 'min:1'],
+            'term_months' => ['required', 'integer', 'min:1', 'max:120'],
+            'first_due_date' => ['required', 'date'],
+        ]);
+
+        $onboarding->addProperty($client, $data);
+
+        return $this->show($client->refresh())->response()->setStatusCode(201);
+    }
+
+    /** GET /api/clients/{client}/history — one newest-first timeline of everything that happened for this client. */
+    public function history(Client $client): JsonResponse
+    {
+        $client->load(['plans.property', 'payments']);
+
+        $events = collect([[
+            'type' => 'client',
+            'title' => 'Client added',
+            'detail' => null,
+            'date' => $client->created_at->toIso8601String(),
+        ]]);
+
+        foreach ($client->plans as $plan) {
+            $events->push([
+                'type' => 'property',
+                'title' => 'Property added: '.($plan->property?->name ?? 'Property'),
+                'detail' => '₱'.number_format($plan->monthly_amount, 2).' a month for '.$plan->term_months.' months',
+                'date' => $plan->created_at->toIso8601String(),
+            ]);
+        }
+
+        foreach ($client->payments as $payment) {
+            $events->push([
+                'type' => 'payment',
+                'title' => 'Payment received: ₱'.number_format($payment->amount, 2),
+                'detail' => trim($payment->mode.' · '.$payment->receipt_number, ' ·'),
+                'date' => $payment->paid_at->toIso8601String(),
+            ]);
+        }
+
+        NotificationLog::where('client_id', $client->id)->latest()->limit(200)->get()
+            ->each(fn ($log) => $events->push([
+                'type' => 'notification',
+                'title' => $log->type,
+                'detail' => $log->subject.($log->status !== 'Sent' ? " ({$log->status})" : ''),
+                'date' => $log->created_at->toIso8601String(),
+            ]));
+
+        return response()->json([
+            'data' => $events->sortByDesc(fn ($e) => strtotime($e['date']))->values(),
+        ]);
     }
 
     /** POST /api/clients/{client}/reset-password — new one-time temporary password for the client's portal login. */

@@ -37,13 +37,14 @@ class PortalController extends Controller
             ->where('status', 'Sent')
             ->where('type', '!=', 'Client Welcome')   // that one carries a login, never listed
             ->latest()
-            ->limit(20)
+            ->limit(100)
             ->get();
 
         return response()->json(['data' => $logs->map(fn (NotificationLog $l) => [
             'id' => $l->id,
             'type' => $l->type,
             'subject' => $l->subject,
+            'body' => $l->body,
             'sentAt' => $l->created_at->format('Y-m-d h:i A'),
             'status' => $l->status,
         ])->values()]);

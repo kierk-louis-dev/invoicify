@@ -36,6 +36,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('clients', ClientController::class);
         Route::post('/clients/{id}/restore', [ClientController::class, 'restore']);
         Route::post('/clients/{client}/payments', [PaymentController::class, 'store']);
+        Route::post('/clients/{client}/properties', [ClientController::class, 'addProperty']);
+        Route::get('/clients/{client}/history', [ClientController::class, 'history']);
         Route::post('/clients/{client}/reset-password', [ClientController::class, 'resetPassword'])->middleware('throttle:20,1');
 
         Route::get('/invoices', [InvoiceController::class, 'index']);
