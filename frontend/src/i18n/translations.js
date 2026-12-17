@@ -17,7 +17,6 @@ export const translations = {
     "nav.notifications": "Notifications",
     "nav.portalInvoices": "Invoices",
     "nav.portalPayments": "Payment History",
-    "nav.portalAccount": "Account Details",
     "nav.portalProperty": "Property Location",
 
     "common.cancel": "Cancel",
@@ -154,7 +153,6 @@ export const translations = {
     "nav.notifications": "Mga Abiso",
     "nav.portalInvoices": "Mga Invoice",
     "nav.portalPayments": "Kasaysayan ng Bayad",
-    "nav.portalAccount": "Detalye ng Account",
     "nav.portalProperty": "Lokasyon ng Property",
 
     "common.cancel": "Kanselahin",
