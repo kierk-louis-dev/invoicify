@@ -15,7 +15,6 @@ export default function ClientPortalLayout() {
     { to: "/portal/invoices", label: t("nav.portalInvoices"), icon: IconInvoice },
     { to: "/portal/payments", label: t("nav.portalPayments"), icon: IconPayments },
     { to: "/portal/property", label: t("nav.portalProperty"), icon: IconMapPin },
-    { to: "/portal/profile", label: t("nav.portalAccount"), icon: IconUser },
   ];
 
   return (

@@ -21,7 +21,6 @@ import ChangePassword from "./pages/ChangePassword.jsx";
 
 import ClientPortalLayout from "./layouts/ClientPortalLayout.jsx";
 import PortalDashboard from "./pages/portal/PortalDashboard.jsx";
-import PortalProfile from "./pages/portal/PortalProfile.jsx";
 import PortalInvoices from "./pages/portal/PortalInvoices.jsx";
 import PortalPayments from "./pages/portal/PortalPayments.jsx";
 import PortalProperty from "./pages/portal/PortalProperty.jsx";
@@ -93,7 +92,6 @@ export default function App() {
         <Route path="/portal/dashboard" element={<PortalDashboard />} />
         <Route path="/portal/property" element={<PortalProperty />} />
         <Route path="/portal/settings" element={<Settings />} />
-        <Route path="/portal/profile" element={<PortalProfile />} />
         <Route path="/portal/invoices" element={<PortalInvoices />} />
         <Route path="/portal/payments" element={<PortalPayments />} />
         <Route path="/portal/notifications" element={<PortalNotifications />} />
