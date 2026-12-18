@@ -61,16 +61,16 @@ jobs:
 
       - name: Run tests
         run: php artisan test
-deploy:
-  name: Deploy to Render
-  needs: test
-  if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-  runs-on: ubuntu-latest
-  concurrency: production
-  environment:
-    name: production
-    url: https://invoicify-s33m.onrender.com
-  steps:
-    - name: Tell Render to deploy
-      run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
-  
+
+  deploy:
+    name: Deploy to Render
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: production
+    environment:
+      name: production
+      url: https://invoicify-s33m.onrender.com
+    steps:
+      - name: Tell Render to deploy
+        run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
