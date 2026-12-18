@@ -121,7 +121,7 @@ Upload an `.xlsx`, `.xls` or `.csv` from **Clients > Import Spreadsheet** (the p
 Sample files are in [`docs/samples/`](docs/samples/): `sample_clients_clean.csv` (all rows valid) and
 `sample_clients_messy_test.csv` (practice file with deliberate bad rows).
 
-Columns: `Name, Email, Phone, Property Name, Property Type, Total Price, Monthly Amount, Term Months, First Due Date`
+Columns: `First Name, Last Name, Middle Name (optional), Email, Phone, Property Name, Property Type, Total Price, Monthly Amount, Term Months, First Due Date`
 
 ---
 

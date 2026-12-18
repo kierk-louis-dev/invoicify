@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use App\Models\User;
 use App\Services\ClientOnboardingService;
+use App\Support\PersonName;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -32,13 +33,16 @@ class ClientImportController extends Controller
     private const MAX_ERRORS_SHOWN = 50;
 
     private const REQUIRED = [
-        'name', 'email', 'property_name', 'property_type',
+        'email', 'property_name', 'property_type',
         'total_price', 'monthly_amount', 'term_months', 'first_due_date',
     ];
 
     /** Alternative column titles people commonly use -> our canonical column. */
     private const ALIASES = [
         'full_name' => 'name', 'client' => 'name', 'client_name' => 'name',
+        'firstname' => 'first_name', 'given_name' => 'first_name', 'first' => 'first_name',
+        'middlename' => 'middle_name', 'middle' => 'middle_name',
+        'lastname' => 'last_name', 'surname' => 'last_name', 'family_name' => 'last_name', 'last' => 'last_name',
         'email_address' => 'email',
         'mobile' => 'phone', 'phone_number' => 'phone', 'contact' => 'phone', 'contact_number' => 'phone',
         'property' => 'property_name', 'unit' => 'property_name',
@@ -80,6 +84,15 @@ class ClientImportController extends Controller
         $header = array_map(fn ($h) => $this->canonicalHeader($h), $raw[$headerIndex]);
 
         $missing = array_values(array_diff(self::REQUIRED, $header));
+
+        // The name can be First + Last (Middle optional), or the older single Name column.
+        if (! in_array('name', $header, true)) {
+            foreach (['first_name', 'last_name'] as $part) {
+                if (! in_array($part, $header, true)) {
+                    $missing[] = $part;
+                }
+            }
+        }
         if ($missing) {
             $names = implode(', ', array_map(fn ($k) => ucwords(str_replace('_', ' ', $k)), $missing));
 
@@ -123,7 +136,10 @@ class ClientImportController extends Controller
         $seen = [];
         foreach ($records as $rowNumber => $row) {
             $validator = Validator::make($row, [
-                'name' => ['required', 'string', 'max:120'],
+                'first_name' => ['required', 'string', 'max:60'],
+                'middle_name' => ['nullable', 'string', 'max:60'],
+                // Old single-"Name" files can hold one-word names, so only demand a last name when it came from its own column.
+                'last_name' => [empty($row['name']) ? 'required' : 'nullable', 'string', 'max:60'],
                 'email' => ['required', 'email', 'max:190'],
                 'phone' => ['nullable', 'string', 'max:30'],
                 'property_name' => ['required', 'string', 'max:160'],
@@ -146,7 +162,11 @@ class ClientImportController extends Controller
             }
 
             if ($problems) {
-                $rowErrors[] = ['row' => $rowNumber, 'name' => $row['name'] ?? null, 'errors' => $problems];
+                $rowErrors[] = [
+                    'row' => $rowNumber,
+                    'name' => PersonName::compose($row['first_name'] ?? null, $row['middle_name'] ?? null, $row['last_name'] ?? null) ?: null,
+                    'errors' => $problems,
+                ];
             } else {
                 // Only accepted rows "use up" an email, so a later good row is not blamed on a rejected one.
                 $validRows[$rowNumber] = $row;
@@ -264,10 +284,15 @@ class ClientImportController extends Controller
 
     private function normalize(array $row): array
     {
-        foreach (['name', 'email', 'phone', 'property_name', 'property_type'] as $field) {
+        foreach (['name', 'first_name', 'middle_name', 'last_name', 'email', 'phone', 'property_name', 'property_type'] as $field) {
             if (isset($row[$field])) {
                 $row[$field] = trim((string) $row[$field]);
             }
+        }
+
+        // Older files have one "Name" column: split it unless the parts were given too.
+        if (empty($row['first_name']) && empty($row['last_name']) && ! empty($row['name'])) {
+            $row = array_merge($row, PersonName::split($row['name']));
         }
 
         if (isset($row['email'])) {

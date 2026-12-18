@@ -23,9 +23,9 @@ import { formatCurrency, formatDate } from "../../utils/format.js";
 const STATUS_FILTERS = ["All", "Overdue", "Due Soon", "Current", "Fully Paid"];
 
 const TEMPLATE_ROWS = [
-  ["Name", "Email", "Phone", "Property Name", "Property Type", "Total Price", "Monthly Amount", "Term Months", "First Due Date"],
-  ["Maria Santos", "maria.santos@gmail.com", "09175550142", "Unit 12B, Sunview Residences", "Residential Condominium", "1850000", "8500", "12", "2026-11-01"],
-  ["Juan Dela Cruz", "juan.delacruz@gmail.com", "09185550987", "Lot 4, Greenfield Homes", "Open Lot", "950000", "12000", "12", "2026-11-15"],
+  ["First Name", "Last Name", "Middle Name", "Email", "Phone", "Property Name", "Property Type", "Total Price", "Monthly Amount", "Term Months", "First Due Date"],
+  ["Maria", "Santos", "Reyes", "maria.santos@gmail.com", "09175550142", "Unit 12B, Sunview Residences", "Residential Condominium", "1850000", "8500", "12", "2026-11-01"],
+  ["Juan", "Dela Cruz", "", "juan.delacruz@gmail.com", "09185550987", "Lot 4, Greenfield Homes", "Open Lot", "950000", "12000", "12", "2026-11-15"],
 ];
 
 function downloadCsv(filename, rows) {
@@ -462,7 +462,7 @@ export default function Clients() {
             their full monthly invoice schedule and a client portal login, exactly like <em>Add Client</em>.
           </p>
           <div className="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2">
-            <span>Columns: Name, Email, Phone, Property Name, Property Type, Total Price, Monthly Amount, Term Months, First Due Date</span>
+            <span>Columns: First Name, Last Name, Middle Name (optional), Email, Phone, Property Name, Property Type, Total Price, Monthly Amount, Term Months, First Due Date</span>
             <Button variant="outline" size="sm" className="ml-3 flex-shrink-0" onClick={() => downloadCsv("clients-template.csv", TEMPLATE_ROWS)}>
               Download template
             </Button>

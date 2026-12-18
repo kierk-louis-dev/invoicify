@@ -63,7 +63,9 @@ export const clientsApi = {
   create: (f) =>
     body(
       http.post("/clients", {
-        name: f.name,
+        first_name: f.firstName,
+        middle_name: f.middleName || null,
+        last_name: f.lastName,
         email: f.email,
         phone: f.phone || null,
         property_name: f.propertyName,
@@ -78,7 +80,9 @@ export const clientsApi = {
   update: (id, f) =>
     data(
       http.put(`/clients/${id}`, {
-        name: f.name,
+        first_name: f.firstName,
+        middle_name: f.middleName || null,
+        last_name: f.lastName,
         email: f.email,
         phone: f.phone || null,
         property_name: f.propertyName,

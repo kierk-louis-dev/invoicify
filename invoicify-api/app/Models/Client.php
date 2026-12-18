@@ -6,12 +6,31 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Support\PersonName;
 
 class Client extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['name', 'email', 'phone'];
+    protected $fillable = ['name', 'first_name', 'middle_name', 'last_name', 'email', 'phone'];
+
+    /**
+     * `name` is the combined display name used everywhere (lists, search, emails, reports).
+     * - Editing first/middle/last rebuilds it.
+     * - Setting only `name` (profile rename, old code, tests) fills the three parts from it.
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (Client $client) {
+            if ($client->isDirty(['first_name', 'middle_name', 'last_name'])) {
+                $client->name = PersonName::compose($client->first_name, $client->middle_name, $client->last_name);
+            } elseif ($client->isDirty('name')) {
+                foreach (PersonName::split($client->name) as $field => $value) {
+                    $client->{$field} = $value;
+                }
+            }
+        });
+    }
 
     /** The client's first (original) property. Use properties() for all of them. */
     public function property(): HasOne

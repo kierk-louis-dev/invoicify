@@ -11,7 +11,9 @@ import { parseApiError } from "../api/http.js";
 export const PROPERTY_TYPES = ["Residential Condominium", "House and Lot", "Open Lot", "Beach Property"];
 
 const EMPTY = {
-  name: "",
+  firstName: "",
+  lastName: "",
+  middleName: "",
   email: "",
   phone: "",
   propertyName: "",
@@ -56,7 +58,9 @@ export default function ClientFormModal({ open, mode = "add", client, onClose, o
     setErrors({});
     if (editing && client) {
       setForm({
-        name: client.name || "",
+        firstName: client.firstName || "",
+        lastName: client.lastName || "",
+        middleName: client.middleName || "",
         email: client.email || "",
         phone: client.phone || "",
         propertyName: client.property?.name || "",
@@ -92,7 +96,8 @@ export default function ClientFormModal({ open, mode = "add", client, onClose, o
 
   function validate() {
     const next = {};
-    if (!form.name.trim()) next.name = "Client name is required.";
+    if (!form.firstName.trim()) next.firstName = "First name is required.";
+    if (!form.lastName.trim()) next.lastName = "Last name is required.";
     if (!form.email.trim()) next.email = "Email is required.";
     else if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email address.";
     if (!form.propertyName.trim()) next.propertyName = "Property is required.";
@@ -138,7 +143,9 @@ export default function ClientFormModal({ open, mode = "add", client, onClose, o
       }
     >
       <form className="grid grid-cols-6 gap-x-3 gap-y-4" onSubmit={handleSubmit} noValidate>
-        <FormField className="col-span-6" label="Full name" placeholder="e.g. Maria Santos" value={form.name} onChange={set("name")} error={errors.name} />
+        <FormField className="col-span-6 sm:col-span-2" label="First name" placeholder="e.g. Maria" value={form.firstName} onChange={set("firstName")} error={errors.firstName} />
+        <FormField className="col-span-6 sm:col-span-2" label="Last name" placeholder="e.g. Santos" value={form.lastName} onChange={set("lastName")} error={errors.lastName} />
+        <FormField className="col-span-6 sm:col-span-2" label="Middle name (optional)" placeholder="e.g. Reyes" value={form.middleName} onChange={set("middleName")} error={errors.middleName} />
 
         <FormField className="col-span-6 sm:col-span-3" label="Email address" type="email" placeholder="name@example.com" value={form.email} onChange={set("email")} error={errors.email} />
         <FormField className="col-span-6 sm:col-span-3" label="Phone (optional)" placeholder="e.g. 0917 123 4567" value={form.phone} onChange={set("phone")} error={errors.phone} />

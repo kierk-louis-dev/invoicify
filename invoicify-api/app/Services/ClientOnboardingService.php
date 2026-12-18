@@ -21,7 +21,7 @@ class ClientOnboardingService
     }
 
     /**
-     * @param  array  $data  validated: name, email, phone?, property_name, property_type,
+     * @param  array  $data  validated: first_name + last_name (middle_name?) or a single name, email, phone?, property_name, property_type,
      *                       total_price, monthly_amount, term_months, first_due_date
      * @return array{0: Client, 1: string}  the client and their one-time temporary password
      */
@@ -31,7 +31,11 @@ class ClientOnboardingService
 
         $client = DB::transaction(function () use ($data, $temporaryPassword) {
             $client = Client::create([
-                'name' => $data['name'],
+                // The model builds the combined `name` from the parts (or the parts from a single `name`).
+                'name' => $data['name'] ?? null,
+                'first_name' => $data['first_name'] ?? null,
+                'middle_name' => $data['middle_name'] ?? null,
+                'last_name' => $data['last_name'] ?? null,
                 'email' => $data['email'],
                 'phone' => $data['phone'] ?? null,
             ]);

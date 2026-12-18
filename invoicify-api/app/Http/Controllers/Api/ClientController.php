@@ -62,7 +62,11 @@ class ClientController extends Controller
         $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
 
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
+            // First + last name (middle optional). A single `name` is still accepted for older callers.
+            'first_name' => ['required_without:name', 'nullable', 'string', 'max:60'],
+            'middle_name' => ['nullable', 'string', 'max:60'],
+            'last_name' => ['required_without:name', 'nullable', 'string', 'max:60'],
+            'name' => ['required_without_all:first_name,last_name', 'nullable', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:190', Rule::unique('clients', 'email'), Rule::unique('users', 'email')],
             'phone' => ['nullable', 'string', 'max:30'],
             'property_name' => ['required', 'string', 'max:160'],
@@ -182,6 +186,9 @@ class ClientController extends Controller
         }
 
         $data = $request->validate([
+            'first_name' => ['sometimes', 'required', 'string', 'max:60'],
+            'middle_name' => ['sometimes', 'nullable', 'string', 'max:60'],
+            'last_name' => ['sometimes', 'required', 'string', 'max:60'],
             'name' => ['sometimes', 'required', 'string', 'max:120'],
             'email' => [
                 'sometimes', 'required', 'email', 'max:190',
@@ -197,10 +204,15 @@ class ClientController extends Controller
         ]);
 
         DB::transaction(function () use ($data, $client, $user, $schedule) {
-            $client->update(collect($data)->only(['name', 'email', 'phone'])->all());
+            $client->update(collect($data)->only(['name', 'first_name', 'middle_name', 'last_name', 'email', 'phone'])->all());
 
             if ($user) {
-                $user->update(collect($data)->only(['name', 'email'])->all());
+                // The login's name follows the client's combined name; the model has just rebuilt it.
+                $userFields = collect($data)->only(['email'])->all();
+                if (collect($data)->hasAny(['name', 'first_name', 'middle_name', 'last_name'])) {
+                    $userFields['name'] = $client->name;
+                }
+                $user->update($userFields);
             }
 
             $propertyFields = array_filter([
