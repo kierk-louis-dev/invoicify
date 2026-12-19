@@ -29,6 +29,10 @@ class ClientResource extends JsonResource
                 'name' => $property->name,
                 'type' => $property->type,
                 'totalPrice' => (float) $property->total_price,
+                'latitude' => $property->latitude,
+                'longitude' => $property->longitude,
+                'address' => $property->address,
+                'locationNotes' => $property->location_notes,
             ] : null,
             'plan' => $plan ? [
                 'monthly' => (float) $plan->monthly_amount,

@@ -75,6 +75,11 @@ class ClientController extends Controller
             'monthly_amount' => ['required', 'numeric', 'min:1'],
             'term_months' => ['required', 'integer', 'min:1', 'max:120'],
             'first_due_date' => ['required', 'date'],
+            // Optional map pin
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'location_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 
         [$client, $temporaryPassword] = $onboarding->create($data);
@@ -201,6 +206,11 @@ class ClientController extends Controller
             'total_price' => ['sometimes', 'required', 'numeric', 'min:0'],
             'monthly_amount' => ['sometimes', 'required', 'numeric', 'min:1'],
             'term_months' => ['sometimes', 'required', 'integer', 'min:1', 'max:120'],
+            // Optional map pin
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'location_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 
         DB::transaction(function () use ($data, $client, $user, $schedule) {
@@ -220,6 +230,13 @@ class ClientController extends Controller
                 'type' => $data['property_type'] ?? null,
                 'total_price' => $data['total_price'] ?? null,
             ], fn ($v) => $v !== null);
+
+            // Map pin fields may be sent as null on purpose (to remove the pin), so check the key, not the value.
+            foreach (['latitude', 'longitude', 'address', 'location_notes'] as $locationField) {
+                if (array_key_exists($locationField, $data)) {
+                    $propertyFields[$locationField] = $data[$locationField];
+                }
+            }
 
             if ($propertyFields && $client->property) {
                 $client->property->update($propertyFields);
