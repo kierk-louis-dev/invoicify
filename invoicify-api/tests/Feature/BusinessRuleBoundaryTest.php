@@ -34,8 +34,8 @@ class BusinessRuleBoundaryTest extends TestCase
 
     public function test_invoice_due_in_exactly_seven_days_is_due_soon_but_eight_is_upcoming(): void
     {
-        $this->assertSame('Due Soon', $this->statusFor(7));
-        $this->assertSame('Upcoming', $this->statusFor(8));
+        $this->assertSame('Due Soon', $this->statusFor(14));
+        $this->assertSame('Upcoming', $this->statusFor(15));
     }
 
     public function test_payment_equal_to_the_balance_is_accepted_but_one_centavo_more_is_rejected(): void

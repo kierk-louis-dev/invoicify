@@ -2,7 +2,7 @@
 
 return [
     // An unpaid invoice due within this many days is shown as "Due Soon".
-    'due_soon_days' => (int) env('INVOICIFY_DUE_SOON_DAYS', 7),
+    'due_soon_days' => (int) env('INVOICIFY_DUE_SOON_DAYS', 14),
 
     // The scheduled job emails a reminder when an unpaid invoice is this close to its due date.
     'reminder_days_before' => (int) env('INVOICIFY_REMINDER_DAYS', 3),
