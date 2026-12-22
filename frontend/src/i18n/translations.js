@@ -93,7 +93,7 @@ export const translations = {
     "login.forgot": "Forgot password?",
     "login.show": "Show",
     "login.hide": "Hide",
-    "login.heading": "Welcome back",
+    "login.heading": "Welcome to Invoicify",
     "login.help": "Need help signing in? Contact the Love Realty office.",
     "auth.brandTitle": "Your installments, always in view.",
     "auth.brandBody": "Invoicify is Love Realty's billing console: clear balances, verified receipts and timely reminders.",
